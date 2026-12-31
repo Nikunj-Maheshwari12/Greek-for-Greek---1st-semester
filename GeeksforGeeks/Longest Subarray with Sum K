@@ -1,0 +1,16 @@
+class Solution:
+    def longestSubarray(self, arr, k):
+        prefix_sum = 0
+        max_len = 0
+        first_index = {0: -1}
+
+        for i, num in enumerate(arr):
+            prefix_sum += num
+
+            if prefix_sum - k in first_index:
+                max_len = max(max_len, i - first_index[prefix_sum - k])
+
+            if prefix_sum not in first_index:
+                first_index[prefix_sum] = i
+
+        return max_len
