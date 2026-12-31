@@ -1,0 +1,29 @@
+
+from bisect import bisect_right
+
+class Solution:
+    def numOfSubsets(self, arr, k):
+        mid = len(arr) // 2
+
+        left = arr[:mid]
+        right = arr[mid:]
+
+        def get_products(nums):
+            products = [1]
+
+            for x in nums:
+                products += [p * x for p in products]
+
+            return products
+
+        p1 = get_products(left)
+        p2 = get_products(right)
+
+        p2.sort()
+
+        count = 0
+
+        for x in p1:
+            count += bisect_right(p2, k // x)
+
+        return count - 1
