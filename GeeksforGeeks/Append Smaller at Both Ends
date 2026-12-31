@@ -1,0 +1,6 @@
+class Solution:
+    def combineStrings(self, a: str, b: str) -> str:
+        if len(a) < len(b):
+            return a + b + a
+        else:
+            return b + a + b
