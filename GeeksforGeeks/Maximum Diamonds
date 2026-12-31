@@ -1,0 +1,17 @@
+import heapq
+
+class Solution:
+    def maxDiamonds(self, arr, k):
+        arr = [-x for x in arr]
+        heapq.heapify(arr)
+
+        total = 0
+
+        for i in range(k):
+            maximum = -heapq.heappop(arr)
+            total += maximum
+
+            remaining = maximum // 2
+            heapq.heappush(arr, -remaining)
+
+        return total
