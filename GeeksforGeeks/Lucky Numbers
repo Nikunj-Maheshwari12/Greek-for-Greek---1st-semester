@@ -1,0 +1,14 @@
+
+class Solution:
+    def isLucky(self, n):
+        def check(n, counter):
+            if n % counter == 0:
+                return False
+
+            if counter > n:
+                return True
+
+            n = n - (n // counter)
+            return check(n, counter + 1)
+
+        return check(n, 2)
