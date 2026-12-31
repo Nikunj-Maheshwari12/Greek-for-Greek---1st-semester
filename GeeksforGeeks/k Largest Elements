@@ -1,0 +1,13 @@
+import heapq
+
+class Solution:
+    def kLargest(self, arr, k):
+        arr = [-x for x in arr]
+        heapq.heapify(arr)
+
+        result = []
+
+        for i in range(k):
+            result.append(-heapq.heappop(arr))
+
+        return result
