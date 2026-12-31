@@ -1,0 +1,17 @@
+class BankAccount:
+    totalDeposits = 0
+
+    def __init__(self, id):
+        self.id = id
+        self.balance = 0
+
+    def deposit(self, amount):
+        self.balance += amount
+        BankAccount.totalDeposits += amount
+
+    def getBalance(self):
+        return self.balance
+
+    @staticmethod
+    def getTotalDeposits():
+        return BankAccount.totalDeposits
