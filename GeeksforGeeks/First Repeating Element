@@ -1,0 +1,9 @@
+class Solution:
+    def firstRepeated(self, arr):
+        seen = set()
+        for i in range(len(arr) - 1, -1, -1):
+            if arr[i] in seen:
+                result = i + 1
+            else:
+                seen.add(arr[i])
+        return result if 'result' in locals() else -1
